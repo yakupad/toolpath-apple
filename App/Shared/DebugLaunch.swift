@@ -81,6 +81,7 @@ enum DebugLaunch {
             }
         }
         if args.contains("-showPaywall") { router.showPaywall = true }
+        if args.contains("-showSettings") { router.showSettings = true }
         if args.contains("-renderCreatives") { CreativeRenderer.renderAll() }
         if let source = DebugFlags.value("-renderMarketing") { MarketingShots.renderAll(source: URL(fileURLWithPath: source)) }
         if args.contains("-renderCreativeVideos") { Task { await CreativeRenderer.renderVideos() } }

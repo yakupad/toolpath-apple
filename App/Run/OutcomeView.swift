@@ -80,6 +80,7 @@ struct OutcomeView: View {
                     TextField("Optional", text: $notes, axis: .vertical)
                 }
             }
+            .formStyle(.grouped)
             .navigationTitle("Log job")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

@@ -111,6 +111,7 @@ struct CustomMaterialEditor: View {
                 Text("Limited to 50–150% of the base material. Raise values only after a successful test cut.")
             }
         }
+        .formStyle(.grouped)
         .navigationTitle(material.name.isEmpty ? String(localized: "New material") : material.name)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)

@@ -99,6 +99,8 @@ struct SettingsView: View {
                     Text("No account needed — your data stays on your devices and in your iCloud.")
                 }
             }
+            // Sheets don't inherit the app-wide grouped style on macOS.
+            .formStyle(.grouped)
             .navigationTitle("Settings")
             .sheet(isPresented: $showPaywall) { PaywallView() }
             .task {

@@ -22,6 +22,8 @@ struct ICloudStatusRow: View {
     }
 
     private func refresh() async {
+        // Unsigned debug builds have no iCloud entitlement; CKContainer traps.
+        if DebugFlags.localStore { status = .unavailable; return }
         let container = CKContainer(identifier: "iCloud.com.yakupad.toolpath")
         do {
             switch try await container.accountStatus() {
