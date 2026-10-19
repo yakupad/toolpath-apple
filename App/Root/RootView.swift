@@ -6,6 +6,7 @@ import SwiftUI
 struct RootView: View {
     @Environment(Router.self) private var router
     @Environment(\.modelContext) private var context
+    @Environment(CloudSyncMonitor.self) private var cloudSync
     @AppStorage("onboarded") private var onboarded = false
     @Query private var jobs: [JobFile]
 
@@ -48,6 +49,10 @@ struct RootView: View {
         }
         .onAppear {
             router.consumePending(into: context)
+            // Devices onboarded before the flag was mirrored to iCloud publish it now.
+            if onboarded, !CloudOnboarding.isDone { CloudOnboarding.markDone() }
+            if CloudOnboarding.isDone { onboarded = true }
+            SyncHygiene.run(in: context)
             if IntentFlags.importRequested {
                 IntentFlags.importRequested = false
                 router.isImporting = true
@@ -70,6 +75,10 @@ struct RootView: View {
         }
         .fullScreenCoverCompat(isPresented: Binding(get: { !onboarded && !DebugFlags.skipOnboarding }, set: { _ in })) {
             OnboardingView()
+        }
+        .onChange(of: cloudSync.lastImport) { SyncHygiene.run(in: context) }
+        .onReceive(NotificationCenter.default.publisher(for: NSUbiquitousKeyValueStore.didChangeExternallyNotification).receive(on: RunLoop.main)) { _ in
+            if CloudOnboarding.isDone { onboarded = true }
         }
         .onReceive(NotificationCenter.default.publisher(for: .toolpathImportRequested)) { _ in
             IntentFlags.importRequested = false

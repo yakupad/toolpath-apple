@@ -6,6 +6,7 @@ struct ToolpathApp: App {
     let container: ModelContainer
     @State private var router = Router()
     @State private var store = Store()
+    @State private var cloudSync = CloudSyncMonitor()
     @AppStorage("appearance") private var appearance: Appearance = .system
     @AppStorage("workshopMode") private var workshopMode = false
 
@@ -28,6 +29,7 @@ struct ToolpathApp: App {
             RootView()
                 .environment(router)
                 .environment(store)
+                .environment(cloudSync)
                 .preferredColorScheme(appearance.colorScheme)
                 // Workshop mode: at least xxLarge text and controls for gloved hands.
                 .dynamicTypeSize(workshopMode ? DynamicTypeSize.xxLarge...DynamicTypeSize.accessibility3 : DynamicTypeSize.xSmall...DynamicTypeSize.accessibility5)

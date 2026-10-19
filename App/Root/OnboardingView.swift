@@ -62,17 +62,22 @@ struct OnboardingView: View {
             withAnimation(.snappy) { step += 1 }
             return
         }
-        if let preset {
+        // Another device may already have synced its machine and tools here.
+        let hasMachines = !((try? context.fetch(FetchDescriptor<Machine>())) ?? []).isEmpty
+        let toolNames = Set(((try? context.fetch(FetchDescriptor<Tool>())) ?? []).map(\.nickname))
+        if let preset, !hasMachines {
             let machine = Machine(name: preset.name)
             preset.apply(to: machine)
             machine.isActive = true
             context.insert(machine)
         }
         for option in StarterTool.all where tools.contains(option.id) {
-            context.insert(option.make())
+            let tool = option.make()
+            if !toolNames.contains(tool.nickname) { context.insert(tool) }
         }
         try? context.save()
         onboarded = true
+        CloudOnboarding.markDone()
         dismiss()
     }
 
