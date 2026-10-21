@@ -24,6 +24,8 @@ struct PaywallView: View {
                         .frame(height: 110)
                         .clipShape(.rect(cornerRadius: 24))
                     Text("Run your shop like a pro").font(.largeTitle.bold())
+                    Text("Toolpath Pro includes, during every subscription period:")
+                        .font(.headline)
                     VStack(alignment: .leading, spacing: 12) {
                         ForEach(benefits, id: \.0) { icon, text in
                             Label { Text(text) } icon: {
@@ -74,7 +76,9 @@ struct PaywallView: View {
                         Text(error).font(.footnote).foregroundStyle(TP.Palette.danger)
                     }
                 }
+                .frame(maxWidth: 560, alignment: .leading)
                 .padding(TP.Metric.gutter)
+                .frame(maxWidth: .infinity)
             }
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 8) {
@@ -93,12 +97,14 @@ struct PaywallView: View {
                     .disabled(store.isPro || store.products.isEmpty || purchasing)
                     HStack(spacing: 20) {
                         Button("Restore") { Task { await store.restore() } }
-                        Link("Terms", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
-                        Link("Privacy", destination: URL(string: "https://yakupad.github.io/toolpath-apple/privacy/")!)
+                        Link("Terms of Use (EULA)", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                        Link("Privacy Policy", destination: URL(string: "https://yakupad.github.io/toolpath-apple/privacy/")!)
                     }
                     .font(.footnote)
                 }
+                .frame(maxWidth: 560)
                 .padding(TP.Metric.gutter)
+                .frame(maxWidth: .infinity)
                 .background(.bar)
             }
             .onAppear { Telemetry.log(.paywallShown) }
@@ -127,10 +133,10 @@ struct PlanRow: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.headline)
-                    if let detail { Text(detail).font(.caption).foregroundStyle(TP.Palette.textSecondary) }
+                    Text(detail).font(.caption).foregroundStyle(TP.Palette.textSecondary)
                 }
                 Spacer()
-                Text(product.displayPrice).font(.tpValue(18))
+                Text(price).font(.tpValue(18))
             }
             .padding(16)
             .frame(minHeight: 64)
@@ -141,13 +147,24 @@ struct PlanRow: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
+    private var isYearly: Bool { product.subscription?.subscriptionPeriod.unit == .year }
+
+    // App Review 3.1.2(c): the subscription's name, length and price per
+    // period are all spelled out in the row.
     private var title: LocalizedStringKey {
-        product.id == "toolpath_pro_yearly" ? "Yearly" : "Monthly"
+        isYearly ? "Toolpath Pro Yearly" : "Toolpath Pro Monthly"
     }
 
-    private var detail: LocalizedStringKey? {
-        guard product.id == "toolpath_pro_yearly" else { return "Billed monthly" }
-        if product.subscription?.introductoryOffer?.paymentMode == .freeTrial { return "7 days free, then billed yearly" }
-        return "Billed yearly"
+    private var price: LocalizedStringKey {
+        isYearly ? "\(product.displayPrice) / year" : "\(product.displayPrice) / month"
+    }
+
+    private var detail: LocalizedStringKey {
+        guard isYearly else { return "1-month subscription, renews automatically" }
+        let monthly = (product.price / 12).formatted(product.priceFormatStyle)
+        if product.subscription?.introductoryOffer?.paymentMode == .freeTrial {
+            return "7-day free trial, then a 1-year subscription (\(monthly) a month)"
+        }
+        return "1-year subscription, renews automatically (\(monthly) a month)"
     }
 }
