@@ -46,3 +46,6 @@ Toolpath.xcodeproj/
 
 # Firebase config holds a Google API key; CI writes it from a secret.
 Config/GoogleService-Info.plist
+
+# graphify knowledge-graph output
+graphify-out/
