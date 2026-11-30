@@ -28,7 +28,8 @@ enum MarketingShots {
         let output = docs.appending(path: "marketing")
         for device in Device.allCases {
             for (locale, lines) in MarketingCopy.text {
-                for (index, shot) in MarketingCopy.shots.enumerated() {
+                for (position, index) in MarketingCopy.order.enumerated() {
+                    let shot = MarketingCopy.shots[index]
                     let input = source.appending(path: "\(device.rawValue)/\(locale)/\(shot).png")
                     guard let screen = loadImage(input) else { continue }
                     let view = MarketingShotView(device: device, headline: lines[index].0, sub: lines[index].1,
@@ -39,7 +40,7 @@ enum MarketingShots {
                     guard let image = renderer.cgImage else { continue }
                     let folder = output.appending(path: "\(device.rawValue)/\(locale)")
                     try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-                    CreativeRenderer.write(image, to: folder.appending(path: "\(shot).png"))
+                    CreativeRenderer.write(image, to: folder.appending(path: "\(position + 1)_\(shot).png"))
                 }
             }
         }
@@ -86,11 +87,11 @@ struct MarketingShotView: View {
     private var copy: some View {
         VStack(alignment: device == .mac ? .leading : .center, spacing: size.width * 0.025) {
             Text(headline)
-                .font(.system(size: device == .mac ? 64 : size.width * 0.085, weight: .heavy))
+                .font(.system(size: device == .mac ? 56 : size.width * 0.085, weight: .heavy))
                 .foregroundStyle(.white)
                 .fixedSize(horizontal: false, vertical: true)
             Text(sub)
-                .font(.system(size: device == .mac ? 26 : size.width * 0.038, weight: .medium))
+                .font(.system(size: device == .mac ? 24 : size.width * 0.038, weight: .medium))
                 .foregroundStyle(.white.opacity(0.72))
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -99,7 +100,7 @@ struct MarketingShotView: View {
 
     private var portrait: some View {
         let phone = device == .iphone
-        let frameWidth = size.width * (phone ? 0.80 : 0.82)
+        let frameWidth = size.width * (phone ? 0.86 : 0.86)
         let aspect = CGFloat(screen.height) / CGFloat(screen.width)
         return VStack(spacing: size.height * 0.035) {
             copy.padding(.horizontal, size.width * 0.07).padding(.top, size.height * 0.065)
@@ -112,13 +113,23 @@ struct MarketingShotView: View {
     }
 
     private var landscape: some View {
-        let windowWidth = size.width * 0.58
-        let aspect = CGFloat(screen.height) / CGFloat(screen.width)
-        return HStack(spacing: size.width * 0.04) {
-            copy.frame(maxWidth: size.width * 0.3, alignment: .leading)
-            DeviceFrame(screen: screen, width: windowWidth, height: windowWidth * aspect, corner: 18, bezel: 0)
+        // Drop the sidebar so the canvas and the warning panel get the room;
+        // the whole window stays on the canvas.
+        let cropped = Self.trimLeading(screen, fraction: 0.139) ?? screen
+        let windowWidth = size.width * 0.62
+        let aspect = CGFloat(cropped.height) / CGFloat(cropped.width)
+        return HStack(spacing: size.width * 0.035) {
+            copy.frame(width: size.width * 0.26, alignment: .leading)
+            DeviceFrame(screen: cropped, width: windowWidth, height: windowWidth * aspect, corner: 18, bezel: 0)
         }
-        .padding(.horizontal, size.width * 0.05)
+        .padding(.horizontal, size.width * 0.035)
+        .frame(width: size.width, height: size.height)
+    }
+
+    /// The image without its leading `fraction` (the Mac sidebar).
+    static func trimLeading(_ image: CGImage, fraction: CGFloat) -> CGImage? {
+        let x = Int(CGFloat(image.width) * fraction)
+        return image.cropping(to: CGRect(x: x, y: 0, width: image.width - x, height: image.height))
     }
 }
 
@@ -147,6 +158,8 @@ struct DeviceFrame: View {
 /// Headlines for the six screenshots, per App Store locale.
 enum MarketingCopy {
     static let shots = ["01_preview", "02_warnings", "03_preflight", "04_lathe", "05_feeds", "06_dark"]
+    /// App Store order: the crash catch leads, since it is what sets the app apart.
+    static let order = [1, 0, 2, 3, 4, 5]
 
     static let text: [String: [(String, String)]] = [
         "en-US": [("See every move before you cut", "3D and 2D toolpath preview with live simulation"),

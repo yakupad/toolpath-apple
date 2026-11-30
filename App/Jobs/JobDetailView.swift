@@ -9,7 +9,7 @@ struct JobDetailView: View {
     @Environment(Router.self) private var router
     @Query(filter: #Predicate<Machine> { $0.isActive }) private var activeMachines: [Machine]
 
-    @State private var camera = DebugFlags.start2D ? OrbitCamera.top : OrbitCamera.isometric
+    @State private var camera = DebugFlags.startCamera
     @State private var is3D = !DebugFlags.start2D
     @State private var showInspector = true
     @State private var inspectorTab: InspectorTab = InspectorTab(rawValue: DebugFlags.value("-panel") ?? "") ?? .warnings
@@ -193,7 +193,7 @@ struct JobDetailView: View {
                             if store.isPro {
                                 pdfURL = SafetyReportPDF.make(job: job, analysis: analysis, machine: machine)
                             } else {
-                                router.showPaywall = true
+                                router.presentPaywall(from: "pdf_report")
                             }
                         } label: {
                             Label("Safety report (PDF)", systemImage: "doc.richtext")

@@ -3,6 +3,8 @@ import StoreKit
 import SwiftUI
 
 struct PaywallView: View {
+    /// Where the paywall was opened from, for telemetry.
+    var source = "unknown"
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var selectedID = "toolpath_pro_yearly"
@@ -95,7 +97,10 @@ struct PaywallView: View {
                         Task {
                             await store.purchase(product)
                             purchasing = false
-                            if store.isPro { dismiss() }
+                            if store.isPro {
+                                Telemetry.log(.paywallConverted, ["source": source, "product": product.id])
+                                dismiss()
+                            }
                         }
                     } label: {
                         if purchasing { ProgressView() } else { Text(ctaTitle) }
@@ -114,7 +119,7 @@ struct PaywallView: View {
                 .frame(maxWidth: .infinity)
                 .background(.bar)
             }
-            .onAppear { Telemetry.log(.paywallShown) }
+            .onAppear { Telemetry.log(.paywallShown, ["source": source]) }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Close", systemImage: "xmark") { dismiss() }

@@ -18,6 +18,8 @@ final class Router {
     var isImporting = false
     var showSettings = false
     var showPaywall = false
+    /// Which limit or button opened the paywall (telemetry only).
+    var paywallSource = "unknown"
     var importError: String?
     /// Files opened from outside (Files, AirDrop, Finder) before a model
     /// context was available.
@@ -48,6 +50,11 @@ final class Router {
         }
         try? context.save()
         if let lastID { open(job: lastID) }
+    }
+
+    func presentPaywall(from source: String) {
+        paywallSource = source
+        showPaywall = true
     }
 
     func open(job id: UUID) {

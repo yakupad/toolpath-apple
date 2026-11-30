@@ -102,7 +102,7 @@ struct SettingsView: View {
             // Sheets don't inherit the app-wide grouped style on macOS.
             .formStyle(.grouped)
             .navigationTitle("Settings")
-            .sheet(isPresented: $showPaywall) { PaywallView() }
+            .sheet(isPresented: $showPaywall) { PaywallView(source: "settings") }
             .task {
                 backupURL = try? DataTransfer.backupFile(context: context)
                 csvURL = try? DataTransfer.jobLogCSV(context: context)

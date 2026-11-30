@@ -43,7 +43,7 @@ struct UpgradeCard: View {
             Label("Want fuller answers?", systemImage: "sparkles").font(.headline)
             Text("Pro includes 150 cloud assistant questions a month, plus unlimited machines and recipes, PDF reports and maintenance reminders.")
                 .font(.subheadline).foregroundStyle(TP.Palette.textSecondary)
-            Button("See Pro") { router.showPaywall = true }
+            Button("See Pro") { router.presentPaywall(from: "assistant") }
                 .buttonStyle(.tpPrimary)
             if let pack = store.creditPack {
                 Button {

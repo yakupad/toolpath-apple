@@ -1,5 +1,6 @@
 import CNCDesign
 import CoreSpotlight
+import StoreKit
 import SwiftData
 import SwiftUI
 
@@ -8,6 +9,8 @@ struct RootView: View {
     @Environment(\.modelContext) private var context
     @Environment(CloudSyncMonitor.self) private var cloudSync
     @AppStorage("onboarded") private var onboarded = false
+    @AppStorage(ReviewPrompt.cleanRunsKey) private var cleanRuns = 0
+    @Environment(\.requestReview) private var requestReview
     @Query private var jobs: [JobFile]
 
     private var spotlightEntries: [SpotlightIndexer.Entry] {
@@ -66,11 +69,21 @@ struct RootView: View {
         } message: {
             Text(router.importError ?? "")
         }
+        .onChange(of: cleanRuns) { _, runs in
+            guard ReviewPrompt.shouldAsk(afterCleanRuns: runs) else { return }
+            Task {
+                // Let the outcome sheet finish closing first.
+                try? await Task.sleep(for: .seconds(1.5))
+                ReviewPrompt.markAsked()
+                Telemetry.log(.reviewRequested)
+                requestReview()
+            }
+        }
         .sheet(isPresented: $router.showSettings) {
             SettingsView()
         }
         .sheet(isPresented: $router.showPaywall) {
-            PaywallView()
+            PaywallView(source: router.paywallSource)
                 .presentationSizing(.page)
         }
         .fullScreenCoverCompat(isPresented: Binding(get: { !onboarded && !DebugFlags.skipOnboarding }, set: { _ in })) {

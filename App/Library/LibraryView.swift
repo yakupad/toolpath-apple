@@ -177,7 +177,7 @@ struct MachinesList: View {
 
     private func add(_ preset: MachinePreset?) {
         guard store.isPro || machines.count < Store.Limit.machines else {
-            router.showPaywall = true
+            router.presentPaywall(from: "machine_limit")
             return
         }
         let machine = Machine(name: preset?.name ?? String(localized: "My machine"))

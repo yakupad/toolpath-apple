@@ -219,7 +219,7 @@ struct MaintenanceView: View {
                     }
                     if !store.isPro {
                         Section {
-                            Button("Unlock maintenance reminders with Pro") { router.showPaywall = true }
+                            Button("Unlock maintenance reminders with Pro") { router.presentPaywall(from: "maintenance") }
                         }
                     }
                     Section("Schedule") {

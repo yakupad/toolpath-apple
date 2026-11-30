@@ -1,3 +1,4 @@
+import CNCRender
 import Foundation
 
 enum DebugFlags {
@@ -36,6 +37,14 @@ enum DebugFlags {
         #else
         false
         #endif
+    }
+
+    /// Camera a job preview opens with; screenshot runs can zoom in with
+    /// `-cameraZoom 1.4`.
+    static var startCamera: OrbitCamera {
+        var camera = start2D ? OrbitCamera.top : OrbitCamera.isometric
+        if let zoom = value("-cameraZoom").flatMap(Double.init) { camera.zoom = zoom }
+        return camera
     }
 
     /// Screenshot runs skip onboarding with `-skipOnboarding`.
@@ -80,7 +89,7 @@ enum DebugLaunch {
                 try? FileManager.default.copyItem(at: url, to: target)
             }
         }
-        if args.contains("-showPaywall") { router.showPaywall = true }
+        if args.contains("-showPaywall") { router.presentPaywall(from: "debug") }
         if args.contains("-showSettings") { router.showSettings = true }
         if args.contains("-renderCreatives") { CreativeRenderer.renderAll() }
         if let source = DebugFlags.value("-renderMarketing") { MarketingShots.renderAll(source: URL(fileURLWithPath: source)) }
@@ -91,6 +100,10 @@ enum DebugLaunch {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                 for window in NSApplication.shared.windows where window.isVisible {
                     window.setFrame(NSRect(x: 80, y: 80, width: 1440, height: 900), display: true)
+                    // For `screencapture -l <id>` in screenshot scripts.
+                    if let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
+                        try? "\(window.windowNumber)".write(to: docs.appending(path: "window_id.txt"), atomically: true, encoding: .utf8)
+                    }
                 }
             }
         }

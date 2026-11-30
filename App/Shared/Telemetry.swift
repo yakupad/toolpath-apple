@@ -36,6 +36,8 @@ enum Telemetry {
         case assistantQuestion = "assistant_question"
         case paywallShown = "paywall_shown"
         case purchaseCompleted = "purchase_completed"
+        case paywallConverted = "paywall_converted"
+        case reviewRequested = "review_requested"
     }
 
     static func log(_ event: Event, _ parameters: [String: Any] = [:]) {

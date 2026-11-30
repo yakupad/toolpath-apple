@@ -107,6 +107,7 @@ struct OutcomeView: View {
         }
         context.insert(log)
         Telemetry.log(.jobLogged, ["outcome": log.outcomeRaw])
+        if outcome == .clean { ReviewPrompt.recordCleanRun() }
         machine?.spindleHours += minutes / 60
         try? context.save()
         dismiss()

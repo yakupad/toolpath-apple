@@ -148,7 +148,7 @@ struct FeedsView: View {
 
     private func saveRecipe(_ result: FeedsResult) {
         guard store.isPro || recipes.count < Store.Limit.recipes else {
-            router.showPaywall = true
+            router.presentPaywall(from: "recipe_limit")
             return
         }
         let recipe = Recipe(name: "\(CuttingMaterial.name(for: materialID, custom: customMaterials)) · \(diameter.formatted()) mm")
