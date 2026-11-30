@@ -66,7 +66,32 @@ final class Store {
             }
         }
         isPro = pro
+        await refreshTrialEligibility()
         await refreshCloudQuota()
+    }
+
+    /// The free trial this Apple Account would get for a subscription, or
+    /// nil when the product has none or the account already used it. The
+    /// paywall must only promise a trial the purchase will actually give.
+    func freeTrial(for product: Product) -> Product.SubscriptionOffer? {
+        guard trialEligibleIDs.contains(product.id),
+              let offer = product.subscription?.introductoryOffer,
+              offer.paymentMode == .freeTrial else { return nil }
+        return offer
+    }
+
+    private(set) var trialEligibleIDs: Set<String> = []
+
+    private func refreshTrialEligibility() async {
+        var eligible: Set<String> = []
+        for product in products {
+            if let subscription = product.subscription,
+               subscription.introductoryOffer != nil,
+               await subscription.isEligibleForIntroOffer {
+                eligible.insert(product.id)
+            }
+        }
+        trialEligibleIDs = eligible
     }
 
     func refreshCloudQuota() async {

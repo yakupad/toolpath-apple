@@ -64,6 +64,58 @@
         }
       }
     },
+    "%@ / month, charged when you confirm. Renews automatically until cancelled.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ شهريًا، تُدفع عند التأكيد. يتجدد تلقائيًا حتى الإلغاء."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / Monat, Abbuchung bei Bestätigung. Verlängert sich automatisch bis zur Kündigung."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / mes, se cobra al confirmar. Se renueva automáticamente hasta que la canceles."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / mese, addebitati alla conferma. Si rinnova automaticamente fino alla disdetta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月額%@、確定時に請求されます。解約するまで自動更新されます。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ в месяц, списывается при подтверждении. Продлевается автоматически до отмены."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık %@, onayladığınızda tahsil edilir. İptal edilene kadar otomatik yenilenir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每月 %@，确认时扣款。在取消前将自动续订。"
+          }
+        }
+      }
+    },
     "%@ / year": {
       "localizations": {
         "ar": {
@@ -112,6 +164,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ / 年"
+          }
+        }
+      }
+    },
+    "%@ / year, charged when you confirm. Renews automatically until cancelled.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ سنويًا، تُدفع عند التأكيد. يتجدد تلقائيًا حتى الإلغاء."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / Jahr, Abbuchung bei Bestätigung. Verlängert sich automatisch bis zur Kündigung."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / año, se cobra al confirmar. Se renueva automáticamente hasta que la canceles."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / anno, addebitati alla conferma. Si rinnova automaticamente fino alla disdetta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "年額%@、確定時に請求されます。解約するまで自動更新されます。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ в год, списывается при подтверждении. Продлевается автоматически до отмены."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yıllık %@, onayladığınızda tahsil edilir. İptal edilene kadar otomatik yenilenir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每年 %@，确认时扣款。在取消前将自动续订。"
           }
         }
       }
@@ -1202,58 +1306,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "免费 7 天，之后按年付费"
-          }
-        }
-      }
-    },
-    "7-day free trial, then a 1-year subscription (%@ a month)": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تجربة مجانية لمدة 7 أيام، ثم اشتراك لمدة سنة واحدة (%@ شهريًا)"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7 Tage kostenlos testen, dann 1-Jahres-Abo (%@ pro Monat)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prueba gratuita de 7 días y luego suscripción de 1 año (%@ al mes)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prova gratuita di 7 giorni, poi abbonamento di 1 anno (%@ al mese)"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7日間の無料トライアル後、1年間のサブスクリプション（月あたり%@）"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7 дней бесплатно, затем подписка на 1 год (%@ в месяц)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7 gün ücretsiz deneme, ardından 1 yıllık abonelik (aylık %@)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7 天免费试用，之后为 1 年订阅（每月 %@）"
           }
         }
       }
@@ -9500,6 +9552,110 @@
         }
       }
     },
+    "First %@ free, then %@ / month, renews automatically": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أول %1$@ مجانًا، ثم %2$@ شهريًا، يتجدد تلقائيًا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erste %1$@ kostenlos, danach %2$@ / Monat, verlängert sich automatisch"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primeros %1$@ gratis, luego %2$@ / mes, se renueva automáticamente"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primi %1$@ gratis, poi %2$@ / mese, rinnovo automatico"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初の%1$@は無料、その後は月額%2$@で自動更新"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Первые %1$@ бесплатно, затем %2$@ в месяц, продлевается автоматически"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk %1$@ ücretsiz, ardından aylık %2$@, otomatik yenilenir"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前 %1$@ 免费，之后每月 %2$@，自动续订"
+          }
+        }
+      }
+    },
+    "First %@ free, then %@ / year (%@ a month), renews automatically": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أول %1$@ مجانًا، ثم %2$@ سنويًا (%3$@ شهريًا)، يتجدد تلقائيًا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erste %1$@ kostenlos, danach %2$@ / Jahr (%3$@ pro Monat), verlängert sich automatisch"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primeros %1$@ gratis, luego %2$@ / año (%3$@ al mes), se renueva automáticamente"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primi %1$@ gratis, poi %2$@ / anno (%3$@ al mese), rinnovo automatico"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初の%1$@は無料、その後は年額%2$@（月あたり%3$@）で自動更新"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Первые %1$@ бесплатно, затем %2$@ в год (%3$@ в месяц), продлевается автоматически"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk %1$@ ücretsiz, ardından yıllık %2$@ (aylık %3$@), otomatik yenilenir"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前 %1$@ 免费，之后每年 %2$@（每月 %3$@），自动续订"
+          }
+        }
+      }
+    },
     "Fits your machine's travel": {
       "localizations": {
         "ar": {
@@ -10069,6 +10225,110 @@
           "stringUnit": {
             "state": "translated",
             "value": "例如 ALARM:9 或 error:22"
+          }
+        }
+      }
+    },
+    "Free for %@, then %@ / month, charged automatically on %@ unless you cancel at least 24 hours before the trial ends.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجانًا لمدة %1$@، ثم %2$@ شهريًا تُخصم تلقائيًا في %3$@ ما لم تلغِ قبل انتهاء الفترة التجريبية بـ 24 ساعة على الأقل."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ kostenlos, danach %2$@ / Monat, automatisch abgebucht am %3$@, sofern du nicht mindestens 24 Stunden vor Ende des Testzeitraums kündigst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis durante %1$@ y luego %2$@ / mes, que se cobrarán automáticamente el %3$@ salvo que canceles al menos 24 horas antes de que termine la prueba."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis per %1$@, poi %2$@ / mese, addebitati automaticamente il %3$@ se non disdici almeno 24 ore prima della fine della prova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@無料、その後は月額%2$@。トライアル終了の24時間前までに解約しない限り、%3$@に自動的に請求されます。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатно %1$@, затем %2$@ в месяц — будет списано автоматически %3$@, если не отменить подписку минимум за 24 часа до конца пробного периода."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ücretsiz, ardından aylık %2$@; deneme bitmeden en az 24 saat önce iptal etmezseniz %3$@ tarihinde otomatik olarak tahsil edilir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免费 %1$@，之后每月 %2$@；除非在试用结束前至少 24 小时取消，否则将于 %3$@ 自动扣款。"
+          }
+        }
+      }
+    },
+    "Free for %@, then %@ / year, charged automatically on %@ unless you cancel at least 24 hours before the trial ends.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجانًا لمدة %1$@، ثم %2$@ سنويًا تُخصم تلقائيًا في %3$@ ما لم تلغِ قبل انتهاء الفترة التجريبية بـ 24 ساعة على الأقل."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ kostenlos, danach %2$@ / Jahr, automatisch abgebucht am %3$@, sofern du nicht mindestens 24 Stunden vor Ende des Testzeitraums kündigst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis durante %1$@ y luego %2$@ / año, que se cobrarán automáticamente el %3$@ salvo que canceles al menos 24 horas antes de que termine la prueba."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis per %1$@, poi %2$@ / anno, addebitati automaticamente il %3$@ se non disdici almeno 24 ore prima della fine della prova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@無料、その後は年額%2$@。トライアル終了の24時間前までに解約しない限り、%3$@に自動的に請求されます。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатно %1$@, затем %2$@ в год — будет списано автоматически %3$@, если не отменить подписку минимум за 24 часа до конца пробного периода."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ücretsiz, ardından yıllık %2$@; deneme bitmeden en az 24 saat önce iptal etmezseniz %3$@ tarihinde otomatik olarak tahsil edilir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免费 %1$@，之后每年 %2$@；除非在试用结束前至少 24 小时取消，否则将于 %3$@ 自动扣款。"
           }
         }
       }
@@ -16537,54 +16797,54 @@
         }
       }
     },
-    "Payment is charged to your Apple Account when you confirm. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period; renewal is charged within 24 hours before that. Manage or cancel any time in your Apple Account settings. If a free trial is offered, any unused part of it ends when you subscribe.": {
+    "Payment is charged to your Apple Account when you confirm or, with a free trial, when the trial ends. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the trial or current period; renewal is charged within 24 hours before that. Manage or cancel any time in your Apple Account settings.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يُخصم المبلغ من حساب Apple الخاص بك عند التأكيد. تتجدد الاشتراكات تلقائيًا ما لم تُلغَ قبل 24 ساعة على الأقل من نهاية الفترة الحالية؛ ويُحتسب التجديد خلال الـ24 ساعة السابقة لذلك. يمكنك الإدارة أو الإلغاء في أي وقت من إعدادات حساب Apple. إذا عُرضت فترة تجربة مجانية، ينتهي الجزء غير المستخدم منها عند الاشتراك."
+            "value": "يُخصم المبلغ من حساب Apple عند التأكيد أو، مع الفترة التجريبية المجانية، عند انتهائها. تتجدد الاشتراكات تلقائيًا ما لم تُلغَ قبل 24 ساعة على الأقل من نهاية الفترة التجريبية أو الفترة الحالية، ويُحتسب التجديد خلال الـ 24 ساعة السابقة لذلك. يمكنك الإدارة أو الإلغاء في أي وقت من إعدادات حساب Apple."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Zahlung wird bei Bestätigung deinem Apple Account belastet. Abos verlängern sich automatisch, wenn sie nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt werden; die Verlängerung wird innerhalb der 24 Stunden davor berechnet. Verwalten oder kündigen kannst du jederzeit in den Einstellungen deines Apple Accounts. Ein nicht genutzter Teil einer Gratis-Testphase verfällt mit dem Abschluss eines Abos."
+            "value": "Die Zahlung wird bei Bestätigung oder, mit kostenlosem Testzeitraum, an dessen Ende über deinen Apple Account abgebucht. Abos verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ende des Testzeitraums bzw. des aktuellen Zeitraums gekündigt werden; die Verlängerung wird innerhalb von 24 Stunden davor berechnet. Verwalten oder kündigen kannst du jederzeit in deinen Apple Account-Einstellungen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El pago se carga a tu cuenta de Apple al confirmar. Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes del final del periodo actual; la renovación se cobra en las 24 horas previas. Puedes gestionarlas o cancelarlas cuando quieras en los ajustes de tu cuenta de Apple. Si se ofrece una prueba gratuita, la parte no usada termina al suscribirte."
+            "value": "El pago se carga a tu cuenta de Apple al confirmar o, con prueba gratuita, cuando esta termina. Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes del fin de la prueba o del periodo actual; la renovación se cobra en las 24 horas previas. Gestiona o cancela en cualquier momento en los ajustes de tu cuenta de Apple."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il pagamento viene addebitato sul tuo Account Apple alla conferma. Gli abbonamenti si rinnovano automaticamente se non vengono annullati almeno 24 ore prima della fine del periodo in corso; il rinnovo viene addebitato nelle 24 ore precedenti. Puoi gestirli o annullarli in qualsiasi momento nelle impostazioni del tuo Account Apple. Se è offerta una prova gratuita, la parte non utilizzata termina quando ti abboni."
+            "value": "Il pagamento viene addebitato sul tuo Account Apple alla conferma o, con una prova gratuita, al termine della prova. Gli abbonamenti si rinnovano automaticamente se non disdetti almeno 24 ore prima della fine della prova o del periodo in corso; il rinnovo viene addebitato nelle 24 ore precedenti. Puoi gestire o disdire in qualsiasi momento nelle impostazioni dell'Account Apple."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "お支払いは購入の確認時にApple Accountに請求されます。サブスクリプションは、現在の期間終了の24時間前までに解約しない限り自動更新され、更新料金はその24時間以内に請求されます。Apple Accountの設定でいつでも管理・解約できます。無料トライアルがある場合、未使用分は購読時に終了します。"
+            "value": "お支払いは確定時、無料トライアルの場合はトライアル終了時にApple Accountに請求されます。トライアルまたは現在の期間の終了24時間前までに解約しない限り、サブスクリプションは自動更新され、更新料金はその24時間以内に請求されます。管理や解約はApple Accountの設定からいつでも行えます。"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Оплата списывается с вашего аккаунта Apple при подтверждении. Подписки продлеваются автоматически, если их не отменить не менее чем за 24 часа до конца текущего периода; продление оплачивается в течение 24 часов до этого. Управлять подпиской или отменить её можно в любое время в настройках аккаунта Apple. Если предлагается бесплатный пробный период, его неиспользованная часть сгорает при оформлении подписки."
+            "value": "Оплата списывается с вашего Apple Account при подтверждении, а при пробном периоде — по его окончании. Подписка продлевается автоматически, если не отменить её минимум за 24 часа до конца пробного или текущего периода; продление оплачивается в течение 24 часов до этого. Управлять подпиской и отменить её можно в любое время в настройках Apple Account."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ödeme, onayladığınızda Apple Hesabınızdan alınır. Abonelikler, mevcut dönemin bitiminden en az 24 saat önce iptal edilmezse otomatik olarak yenilenir; yenileme ücreti bu süreden önceki 24 saat içinde alınır. Apple Hesabı ayarlarınızdan istediğiniz zaman yönetebilir veya iptal edebilirsiniz. Ücretsiz deneme sunuluyorsa, abone olduğunuzda kullanılmayan kısmı sona erer."
+            "value": "Ödeme, onayladığınızda veya ücretsiz denemede deneme bittiğinde Apple Hesabınızdan tahsil edilir. Abonelikler, deneme ya da mevcut dönem bitmeden en az 24 saat önce iptal edilmezse otomatik yenilenir; yenileme ücreti bu süreden önceki 24 saat içinde alınır. Aboneliği istediğiniz zaman Apple Hesabı ayarlarınızdan yönetebilir veya iptal edebilirsiniz."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "确认购买时将从你的 Apple 账户扣款。订阅会自动续订，除非在当前周期结束前至少 24 小时取消；续订费用会在此前 24 小时内收取。你可以随时在 Apple 账户设置中管理或取消。如提供免费试用，订阅后未使用的试用部分将终止。"
+            "value": "确认时或（如有免费试用）试用结束时将从你的 Apple 账户扣款。除非在试用期或当前周期结束前至少 24 小时取消，订阅将自动续订，续订费用在此前 24 小时内收取。你可随时在 Apple 账户设置中管理或取消订阅。"
           }
         }
       }

@@ -39,7 +39,7 @@ struct PaywallView: View {
                         ProgressView().frame(maxWidth: .infinity)
                     }
                     ForEach(store.products, id: \.id) { product in
-                        PlanRow(product: product, isSelected: selectedID == product.id) {
+                        PlanRow(product: product, trial: store.freeTrial(for: product), isSelected: selectedID == product.id) {
                             selectedID = product.id
                         }
                     }
@@ -60,7 +60,7 @@ struct PaywallView: View {
                         .buttonStyle(.plain)
                     }
 
-                    Text("Payment is charged to your Apple Account when you confirm. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period; renewal is charged within 24 hours before that. Manage or cancel any time in your Apple Account settings. If a free trial is offered, any unused part of it ends when you subscribe.")
+                    Text("Payment is charged to your Apple Account when you confirm or, with a free trial, when the trial ends. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the trial or current period; renewal is charged within 24 hours before that. Manage or cancel any time in your Apple Account settings.")
                         .font(.caption2)
                         .foregroundStyle(TP.Palette.textTertiary)
                     Text("G-code checks, pre-flight, feeds and speeds, calculators, alarms, iCloud sync and 5 cloud questions a month stay free.")
@@ -82,8 +82,15 @@ struct PaywallView: View {
             }
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 8) {
+                    if let product = selectedProduct {
+                        Text(billingSummary(for: product))
+                            .font(.footnote)
+                            .foregroundStyle(TP.Palette.textSecondary)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     Button {
-                        guard let product = store.products.first(where: { $0.id == selectedID }) else { return }
+                        guard let product = selectedProduct else { return }
                         purchasing = true
                         Task {
                             await store.purchase(product)
@@ -116,15 +123,37 @@ struct PaywallView: View {
         }
     }
 
+    private var selectedProduct: Product? {
+        store.products.first { $0.id == selectedID }
+    }
+
     private var ctaTitle: LocalizedStringKey {
-        guard let product = store.products.first(where: { $0.id == selectedID }) else { return "Continue" }
-        if product.subscription?.introductoryOffer?.paymentMode == .freeTrial { return "Start free trial" }
+        guard let product = selectedProduct else { return "Continue" }
+        if store.freeTrial(for: product) != nil { return "Start free trial" }
         return "Continue"
+    }
+
+    /// App Review 3.1.2(c): right above the purchase button, say how long
+    /// the free trial lasts, what is charged after it and when.
+    private func billingSummary(for product: Product) -> LocalizedStringKey {
+        let yearly = product.subscription?.subscriptionPeriod.unit == .year
+        let price = product.displayPrice
+        guard let trial = store.freeTrial(for: product) else {
+            return yearly
+                ? "\(price) / year, charged when you confirm. Renews automatically until cancelled."
+                : "\(price) / month, charged when you confirm. Renews automatically until cancelled."
+        }
+        let length = trial.period.localizedLength
+        let chargeDate = (trial.period.date(after: .now) ?? .now).formatted(date: .long, time: .omitted)
+        return yearly
+            ? "Free for \(length), then \(price) / year, charged automatically on \(chargeDate) unless you cancel at least 24 hours before the trial ends."
+            : "Free for \(length), then \(price) / month, charged automatically on \(chargeDate) unless you cancel at least 24 hours before the trial ends."
     }
 }
 
 struct PlanRow: View {
     let product: Product
+    let trial: Product.SubscriptionOffer?
     let isSelected: Bool
     let select: () -> Void
 
@@ -160,11 +189,40 @@ struct PlanRow: View {
     }
 
     private var detail: LocalizedStringKey {
-        guard isYearly else { return "1-month subscription, renews automatically" }
+        let trialLength = trial?.period.localizedLength
+        guard isYearly else {
+            if let trialLength { return "First \(trialLength) free, then \(product.displayPrice) / month, renews automatically" }
+            return "1-month subscription, renews automatically"
+        }
         let monthly = (product.price / 12).formatted(product.priceFormatStyle)
-        if product.subscription?.introductoryOffer?.paymentMode == .freeTrial {
-            return "7-day free trial, then a 1-year subscription (\(monthly) a month)"
+        if let trialLength {
+            return "First \(trialLength) free, then \(product.displayPrice) / year (\(monthly) a month), renews automatically"
         }
         return "1-year subscription, renews automatically (\(monthly) a month)"
+    }
+}
+
+extension Product.SubscriptionPeriod {
+    private var components: DateComponents {
+        switch unit {
+        case .day: DateComponents(day: value)
+        case .week: DateComponents(day: value * 7)
+        case .month: DateComponents(month: value)
+        case .year: DateComponents(year: value)
+        @unknown default: DateComponents(day: value)
+        }
+    }
+
+    /// "7 days", "1 month" in the user's language.
+    var localizedLength: String {
+        let formatter = DateComponentsFormatter()
+        formatter.unitsStyle = .full
+        formatter.allowedUnits = [.day, .month, .year]
+        return formatter.string(from: components) ?? "\(value)"
+    }
+
+    /// When a period starting at `start` ends.
+    func date(after start: Date) -> Date? {
+        Calendar.current.date(byAdding: components, to: start)
     }
 }
