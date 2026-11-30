@@ -9,6 +9,10 @@ on:
         type: choice
         options: [ios, mac, both]
         default: ios
+      build_number:
+        description: "Build number (empty = run number; must exceed the last uploaded build)"
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -39,7 +43,7 @@ jobs:
           MATCH_REPO_TOKEN: ${{ secrets.MATCH_REPO_TOKEN }}
           MATCH_DEPLOY_KEY: ${{ secrets.MATCH_DEPLOY_KEY }}
           FIREBASE_PLIST_BASE64: ${{ secrets.FIREBASE_PLIST_BASE64 }}
-          BUILD_NUMBER: ${{ github.run_number }}
+          BUILD_NUMBER: ${{ inputs.build_number || github.run_number }}
           LANE: ${{ matrix.lane }}
         run: |
           brew install xcodegen
