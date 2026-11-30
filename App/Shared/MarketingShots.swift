@@ -33,7 +33,8 @@ enum MarketingShots {
                     let input = source.appending(path: "\(device.rawValue)/\(locale)/\(shot).png")
                     guard let screen = loadImage(input) else { continue }
                     let view = MarketingShotView(device: device, headline: lines[index].0, sub: lines[index].1,
-                                                 screen: screen, isRTL: locale.hasPrefix("ar"))
+                                                 screen: screen, isRTL: locale.hasPrefix("ar"),
+                                                 isCJK: ["ja", "zh-Hans"].contains(locale))
                     let renderer = ImageRenderer(content: view.frame(width: device.canvas.width, height: device.canvas.height))
                     renderer.scale = 2
                     renderer.isOpaque = true
@@ -59,6 +60,8 @@ struct MarketingShotView: View {
     let sub: String
     let screen: CGImage
     let isRTL: Bool
+    /// CJK headlines wrap per character; a smaller Mac size keeps each line whole.
+    var isCJK = false
 
     private var size: CGSize { device.canvas }
 
@@ -87,7 +90,7 @@ struct MarketingShotView: View {
     private var copy: some View {
         VStack(alignment: device == .mac ? .leading : .center, spacing: size.width * 0.025) {
             Text(headline)
-                .font(.system(size: device == .mac ? 56 : size.width * 0.085, weight: .heavy))
+                .font(.system(size: device == .mac ? (isCJK ? 40 : 56) : size.width * 0.085, weight: .heavy))
                 .foregroundStyle(.white)
                 .fixedSize(horizontal: false, vertical: true)
             Text(sub)
@@ -115,7 +118,7 @@ struct MarketingShotView: View {
     private var landscape: some View {
         // Drop the sidebar so the canvas and the warning panel get the room;
         // the whole window stays on the canvas.
-        let cropped = Self.trimLeading(screen, fraction: 0.139) ?? screen
+        let cropped = Self.trimLeading(screen, fraction: 0.1) ?? screen
         let windowWidth = size.width * 0.62
         let aspect = CGFloat(cropped.height) / CGFloat(cropped.width)
         return HStack(spacing: size.width * 0.035) {

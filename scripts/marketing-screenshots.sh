@@ -79,13 +79,19 @@ capture_mac() {
   for locale in $LOCALES; do
     mkdir -p $RAW/mac/$locale
     for shot in ${(ok)SHOT}; do
+      [[ -f $RAW/mac/$locale/$shot.png ]] && continue  # resume after a failed run
       pkill -x Toolpath 2>/dev/null || true
       sleep 1
       # The Mac window is wider than a phone: zoom in less.
       open -n $MAC_APP --args ${COMMON[@]} ${=${SHOT[$shot]//1.15/1.0}} -screenshotWindow \
         -AppleLanguages "(${LANGS[$locale]})" -AppleLocale ${REGION[$locale]}
-      sleep 6
-      screencapture -o -x -l "$(mac_window_id)" $RAW/mac/$locale/$shot.png
+      local id=""
+      for _ in {1..20}; do sleep 1; id=$(mac_window_id); [[ -n $id ]] && break; done
+      sleep 3
+      for _ in {1..3}; do
+        screencapture -o -x -l "$id" $RAW/mac/$locale/$shot.png 2>/dev/null && break
+        sleep 2; id=$(mac_window_id)
+      done
     done
   done
   pkill -x Toolpath 2>/dev/null || true
@@ -96,6 +102,9 @@ capture_mac() {
 
 echo "› Composing"
 # Composed in the iPhone simulator, whose container is readable from here.
+xcrun simctl boot "$IPHONE" 2>/dev/null || true
+xcrun simctl bootstatus "$IPHONE" -b >/dev/null
+xcrun simctl install "$IPHONE" $SIM_APP  # the current renderer, even with SKIP_IOS
 DATA=$(xcrun simctl get_app_container "$IPHONE" $BUNDLE data)/Documents
 rm -rf $DATA/marketing $DATA/marketing-raw
 cp -R $RAW $DATA/marketing-raw
