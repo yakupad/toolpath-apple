@@ -101,6 +101,8 @@ targets:
         GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS: false
         GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED: false
         FirebaseAutomaticScreenReportingEnabled: false
+        # Imports copy the program's text; files are never edited in place.
+        LSSupportsOpeningDocumentsInPlace: false
         CFBundleDocumentTypes:
           - CFBundleTypeName: G-code
             LSHandlerRank: Alternate
